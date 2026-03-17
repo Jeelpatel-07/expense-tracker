@@ -1,0 +1,23 @@
+# Node modules - thousands of files, reinstall with npm install
+node_modules/
+
+# Environment variables - contains passwords!
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test files (if any remaining)
+test-db.js
+test-pool.js
+find-path.js

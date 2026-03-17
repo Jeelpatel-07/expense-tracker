@@ -1,0 +1,155 @@
+<!-- frontend/pages/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Expense Tracker</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- App Navigation -->
+    <nav class="app-navbar">
+        <div class="nav-brand">
+            <span class="logo">💰</span>
+            <span class="brand-name">ExpenseTracker</span>
+        </div>
+        <div class="app-nav-links">
+            <a href="dashboard.html" class="active">📊 Dashboard</a>
+            <a href="add-transaction.html">➕ Add Transaction</a>
+            <a href="transactions.html">📋 Transactions</a>
+            <a href="budgets.html">💰 Budgets</a>
+        </div>
+        <div class="user-info">
+            <span class="user-name" id="userName">Loading...</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Dashboard</h1>
+            <p style="color: var(--text-secondary);" id="currentDate"></p>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-container" id="loadingSpinner">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Dashboard Content (hidden until loaded) -->
+        <div id="dashboardContent" style="display: none;">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card income-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Monthly Income</span>
+                        <div class="stat-icon-badge">📈</div>
+                    </div>
+                    <div class="stat-amount" id="monthIncome">$0.00</div>
+                    <div class="stat-sub">This month</div>
+                </div>
+
+                <div class="stat-card expense-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Monthly Expenses</span>
+                        <div class="stat-icon-badge">📉</div>
+                    </div>
+                    <div class="stat-amount" id="monthExpenses">$0.00</div>
+                    <div class="stat-sub">This month</div>
+                </div>
+
+                <div class="stat-card balance-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Balance</span>
+                        <div class="stat-icon-badge">💎</div>
+                    </div>
+                    <div class="stat-amount" id="totalBalance">$0.00</div>
+                    <div class="stat-sub">All time</div>
+                </div>
+
+                <div class="stat-card savings-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Savings Rate</span>
+                        <div class="stat-icon-badge">🎯</div>
+                    </div>
+                    <div class="stat-amount" id="savingsRate">0%</div>
+                    <div class="stat-sub">This month</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Recent Transactions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Transactions</h3>
+                        <a href="transactions.html">View All →</a>
+                    </div>
+                    <div class="transaction-list" id="recentTransactions">
+                        <div class="empty-state">
+                            <span class="empty-icon">📝</span>
+                            <h3>No transactions yet</h3>
+                            <p>Add your first transaction to get started</p>
+                            <a href="add-transaction.html" class="btn btn-primary">Add Transaction</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Spending -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Spending by Category</h3>
+                    </div>
+                    <div class="category-list" id="categorySpending">
+                        <div class="empty-state">
+                            <span class="empty-icon">📊</span>
+                            <p>No spending data yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row -->
+            <div class="dashboard-grid">
+                <!-- Monthly Trend Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Monthly Trend (Last 6 Months)</h3>
+                    </div>
+                    <div class="bar-chart" id="monthlyChart">
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot income"></div>
+                            <span>Income</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot expense"></div>
+                            <span>Expenses</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Alerts -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Budget Alerts ⚠️</h3>
+                        <a href="budgets.html">Manage →</a>
+                    </div>
+                    <div class="alert-list" id="budgetAlerts">
+                        <div class="empty-state">
+                            <span class="empty-icon">✅</span>
+                            <p>All budgets on track!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

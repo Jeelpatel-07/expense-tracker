@@ -1,0 +1,102 @@
+<!-- frontend/pages/budgets.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgets - Expense Tracker</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="app-navbar">
+        <div class="nav-brand">
+            <span class="logo">💰</span>
+            <span class="brand-name">ExpenseTracker</span>
+        </div>
+        <div class="app-nav-links">
+            <a href="dashboard.html">📊 Dashboard</a>
+            <a href="add-transaction.html">➕ Add Transaction</a>
+            <a href="transactions.html">📋 Transactions</a>
+            <a href="budgets.html" class="active">💰 Budgets</a>
+        </div>
+        <div class="user-info">
+            <span class="user-name" id="userName">Loading...</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <div class="page-header">
+            <h1>Budget Management</h1>
+            <button class="btn btn-primary" onclick="openBudgetModal()">➕ Set Budget</button>
+        </div>
+
+        <!-- Budget Summary -->
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 24px;">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Total Budget</span>
+                    <div class="stat-icon-badge" style="background: rgba(99, 102, 241, 0.15);">💰</div>
+                </div>
+                <div class="stat-amount" id="totalBudget" style="color: var(--primary-light);">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Total Spent</span>
+                    <div class="stat-icon-badge" style="background: rgba(239, 68, 68, 0.15);">💸</div>
+                </div>
+                <div class="stat-amount" id="totalSpent" style="color: var(--danger);">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Remaining</span>
+                    <div class="stat-icon-badge" style="background: rgba(34, 197, 94, 0.15);">✅</div>
+                </div>
+                <div class="stat-amount" id="totalRemaining" style="color: var(--success);">$0.00</div>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-container" id="loadingSpinner">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Budgets Grid -->
+        <div class="budgets-grid" id="budgetsGrid" style="display: none;">
+        </div>
+
+        <div id="emptyBudgets" class="empty-state" style="display: none;">
+            <span class="empty-icon">💰</span>
+            <h3>No budgets set</h3>
+            <p>Set budgets to track your spending limits by category</p>
+            <button class="btn btn-primary" onclick="openBudgetModal()">Set Your First Budget</button>
+        </div>
+    </div>
+
+    <!-- Add Budget Modal -->
+    <div class="modal-overlay" id="budgetModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Set Budget</h3>
+                <button class="modal-close" onclick="closeBudgetModal()">×</button>
+            </div>
+            <form id="budgetForm">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="budgetCategory" required>
+                        <option value="">Select expense category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Monthly Limit ($)</label>
+                    <input type="number" id="budgetAmount" step="0.01" min="1" placeholder="500.00" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Budget</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/budgets.js"></script>
+</body>
+</html>
