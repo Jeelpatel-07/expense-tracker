@@ -1,4 +1,3 @@
-<!-- frontend/pages/add-transaction.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +5,691 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Transaction - Expense Tracker</title>
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* ============================================
+           ADD TRANSACTION PAGE - PROFESSIONAL STYLES
+           ============================================ */
+        body {
+            background: #0f172a;
+        }
+
+        .page-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Page Header */
+        .page-title-section {
+            margin-bottom: 28px;
+        }
+
+        .page-title-section h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #f8fafc, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-title-section p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Main Form Card */
+        .transaction-form-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.7));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .transaction-form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, #6366f1, #8b5cf6, #a855f7);
+        }
+
+        /* ============================================
+           TYPE SELECTOR (Income / Expense Toggle)
+           ============================================ */
+        .type-toggle-container {
+            margin-bottom: 32px;
+        }
+
+        .type-toggle-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .type-toggle {
+            display: flex;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            padding: 6px;
+            gap: 6px;
+            border: 1px solid #1e293b;
+        }
+
+        .type-toggle-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 24px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background: transparent;
+            color: #64748b;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-toggle-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .type-toggle-btn:hover {
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .type-toggle-btn.active-expense {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #f87171;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+        }
+
+        .type-toggle-btn.active-income {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.5);
+            color: #4ade80;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
+        }
+
+        .type-icon {
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .type-toggle-btn.active-expense .type-icon,
+        .type-toggle-btn.active-income .type-icon {
+            transform: scale(1.2);
+        }
+
+        .type-label {
+            font-size: 16px;
+        }
+
+        .type-sublabel {
+            font-size: 11px;
+            color: #64748b;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* ============================================
+           AMOUNT INPUT - BIG AND BOLD
+           ============================================ */
+        .amount-section {
+            margin-bottom: 28px;
+            text-align: center;
+            padding: 24px;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+        }
+
+        .amount-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .amount-input-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .currency-symbol {
+            font-size: 36px;
+            font-weight: 800;
+            color: #64748b;
+            transition: color 0.3s ease;
+        }
+
+        .currency-symbol.expense-color { color: #f87171; }
+        .currency-symbol.income-color { color: #4ade80; }
+
+        .amount-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f8fafc;
+            font-size: 48px;
+            font-weight: 800;
+            width: 300px;
+            text-align: center;
+            caret-color: #6366f1;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .amount-input::placeholder {
+            color: #334155;
+        }
+
+        .amount-input:focus {
+            outline: none;
+        }
+
+        .amount-hint {
+            font-size: 12px;
+            color: #475569;
+            margin-top: 8px;
+        }
+
+        /* ============================================
+           FORM FIELDS GRID
+           ============================================ */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .form-field {
+            position: relative;
+        }
+
+        .form-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .field-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .field-label .label-icon {
+            font-size: 16px;
+        }
+
+        .field-input,
+        .field-select,
+        .field-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid #1e293b;
+            border-radius: 14px;
+            color: #f8fafc;
+            font-size: 15px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .field-input:focus,
+        .field-select:focus,
+        .field-textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .field-input::placeholder,
+        .field-textarea::placeholder {
+            color: #334155;
+        }
+
+        .field-select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .field-select option {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 10px;
+        }
+
+        .field-textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           CATEGORY GRID (Visual Category Picker)
+           ============================================ */
+        .category-grid-container {
+            margin-bottom: 24px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .category-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .category-grid::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .category-grid::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+
+        .category-chip {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 14px 8px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid #1e293b;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .category-chip:hover {
+            border-color: #475569;
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .category-chip.selected {
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.1);
+            box-shadow: 0 0 16px rgba(99, 102, 241, 0.2);
+        }
+
+        .category-chip.selected.expense-selected {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.15);
+        }
+
+        .category-chip.selected.income-selected {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.1);
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.15);
+        }
+
+        .category-chip-icon {
+            font-size: 28px;
+            transition: transform 0.3s ease;
+        }
+
+        .category-chip.selected .category-chip-icon {
+            transform: scale(1.15);
+        }
+
+        .category-chip-name {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 500;
+            line-height: 1.2;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .category-chip.selected .category-chip-name {
+            color: #f8fafc;
+            font-weight: 700;
+        }
+
+        /* ============================================
+           SUBMIT BUTTON
+           ============================================ */
+        .submit-section {
+            margin-top: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px 32px;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn.expense-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
+        }
+
+        .submit-btn.expense-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(239, 68, 68, 0.4);
+        }
+
+        .submit-btn.income-btn {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
+        }
+
+        .submit-btn.income-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(34, 197, 94, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .submit-btn .btn-icon {
+            font-size: 20px;
+        }
+
+        /* ============================================
+           SUCCESS ANIMATION
+           ============================================ */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .success-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .success-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .success-overlay.show .success-card {
+            transform: scale(1);
+        }
+
+        .success-icon {
+            font-size: 64px;
+            display: block;
+            margin-bottom: 16px;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 8px;
+        }
+
+        .success-amount {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .success-amount.expense-color { color: #f87171; }
+        .success-amount.income-color { color: #4ade80; }
+
+        .success-message {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .success-actions a,
+        .success-actions button {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-add-another {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-add-another:hover {
+            background: #6366f1;
+            color: white;
+        }
+
+        .btn-go-dashboard {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-go-dashboard:hover {
+            background: #22c55e;
+            color: white;
+        }
+
+        /* ============================================
+           MESSAGE
+           ============================================ */
+        .form-message {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            display: block;
+        }
+
+        .form-message.success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+            display: block;
+        }
+
+        /* ============================================
+           RECENT TRANSACTIONS MINI LIST
+           ============================================ */
+        .recent-mini {
+            margin-top: 32px;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(71, 85, 105, 0.2);
+        }
+
+        .recent-mini h3 {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mini-transaction {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+        }
+
+        .mini-transaction:last-child {
+            border-bottom: none;
+        }
+
+        .mini-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mini-icon {
+            font-size: 20px;
+        }
+
+        .mini-name {
+            font-size: 13px;
+            color: #e2e8f0;
+        }
+
+        .mini-date {
+            font-size: 11px;
+            color: #475569;
+        }
+
+        .mini-amount {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .mini-amount.income { color: #4ade80; }
+        .mini-amount.expense { color: #f87171; }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .page-wrapper { padding: 16px; }
+            .transaction-form-card { padding: 24px 18px; border-radius: 18px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .category-grid { grid-template-columns: repeat(4, 1fr); }
+            .amount-input { font-size: 36px; width: 200px; }
+            .currency-symbol { font-size: 28px; }
+            .type-toggle-btn { padding: 12px 16px; font-size: 14px; }
+        }
+
+        @media (max-width: 480px) {
+            .category-grid { grid-template-columns: repeat(3, 1fr); }
+            .amount-input { font-size: 28px; width: 160px; }
+            .success-actions { flex-direction: column; }
+        }
+    </style>
 </head>
 <body>
+    <!-- Navigation -->
     <nav class="app-navbar">
         <div class="nav-brand">
             <span class="logo">💰</span>
@@ -15,8 +697,8 @@
         </div>
         <div class="app-nav-links">
             <a href="dashboard.html">📊 Dashboard</a>
-            <a href="add-transaction.html" class="active">➕ Add Transaction</a>
-            <a href="transactions.html">📋 Transactions</a>
+            <a href="add-transaction.html" class="active">➕ Add</a>
+            <a href="transactions.html">📋 History</a>
             <a href="budgets.html">💰 Budgets</a>
         </div>
         <div class="user-info">
@@ -25,61 +707,357 @@
         </div>
     </nav>
 
-    <div class="app-container">
-        <div class="form-container">
-            <div class="page-header">
-                <h1>Add Transaction</h1>
+    <div class="page-wrapper">
+        <!-- Page Title -->
+        <div class="page-title-section">
+            <h1>Add Transaction</h1>
+            <p>Record your income or expense in seconds</p>
+        </div>
+
+        <!-- Main Form Card -->
+        <div class="transaction-form-card">
+            <div id="message" class="form-message"></div>
+
+            <!-- Type Toggle -->
+            <div class="type-toggle-container">
+                <span class="type-toggle-label">Transaction Type</span>
+                <div class="type-toggle">
+                    <button type="button" class="type-toggle-btn active-expense" id="expenseToggle" onclick="selectType('expense')">
+                        <span class="type-icon">💸</span>
+                        <div>
+                            <span class="type-label">Expense</span>
+                            <span class="type-sublabel">Money going out</span>
+                        </div>
+                    </button>
+                    <button type="button" class="type-toggle-btn" id="incomeToggle" onclick="selectType('income')">
+                        <span class="type-icon">💵</span>
+                        <div>
+                            <span class="type-label">Income</span>
+                            <span class="type-sublabel">Money coming in</span>
+                        </div>
+                    </button>
+                </div>
             </div>
 
-            <div class="form-card">
-                <div id="message" class="message"></div>
+            <form id="transactionForm">
+                <input type="hidden" id="type" value="expense">
 
-                <!-- Type Selector -->
-                <div class="type-selector">
-                    <div class="type-option expense-type active" data-type="expense" onclick="selectType('expense')">
-                        💸 Expense
+                <!-- Amount Section -->
+                <div class="amount-section">
+                    <span class="amount-label">Enter Amount</span>
+                    <div class="amount-input-wrapper">
+                        <span class="currency-symbol expense-color" id="currencySymbol">₹</span>
+                        <input type="number" class="amount-input" id="amount" placeholder="0" step="0.01" min="0.01" required oninput="formatAmountDisplay()">
                     </div>
-                    <div class="type-option income-type" data-type="income" onclick="selectType('income')">
-                        💵 Income
+                    <p class="amount-hint" id="amountHint">Enter the transaction amount</p>
+                </div>
+
+                <!-- Category Grid -->
+                <div class="category-grid-container">
+                    <span class="field-label"><span class="label-icon">🏷️</span> Select Category</span>
+                    <div class="category-grid" id="categoryGrid">
+                        <!-- Categories will be loaded here -->
+                    </div>
+                    <input type="hidden" id="category_id" required>
+                </div>
+
+                <!-- Date and Description -->
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label class="field-label"><span class="label-icon">📅</span> Date</label>
+                        <input type="date" class="field-input" id="transaction_date" required>
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label"><span class="label-icon">🕐</span> Quick Date</label>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" class="quick-date-btn" onclick="setDate('today')" style="flex:1; padding: 14px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 12px; color: #818cf8; cursor: pointer; font-weight: 600; font-size: 13px; transition: all 0.3s;">Today</button>
+                            <button type="button" class="quick-date-btn" onclick="setDate('yesterday')" style="flex:1; padding: 14px; background: rgba(71,85,105,0.3); border: 1px solid #334155; border-radius: 12px; color: #94a3b8; cursor: pointer; font-weight: 600; font-size: 13px; transition: all 0.3s;">Yesterday</button>
+                        </div>
                     </div>
                 </div>
 
-                <form id="transactionForm">
-                    <input type="hidden" id="type" value="expense">
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="amount">Amount ($)</label>
-                            <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="transaction_date">Date</label>
-                            <input type="date" id="transaction_date" required>
-                        </div>
+                <div class="form-grid">
+                    <div class="form-field full-width">
+                        <label class="field-label"><span class="label-icon">📝</span> Description (Optional)</label>
+                        <textarea class="field-textarea" id="description" placeholder="What was this transaction for? e.g., Lunch at restaurant, Monthly salary, Electricity bill..."></textarea>
                     </div>
+                </div>
 
-                    <div class="form-group">
-                        <label for="category_id">Category</label>
-                        <select id="category_id" required>
-                            <option value="">Select a category</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="description">Description (Optional)</label>
-                        <textarea id="description" placeholder="What was this transaction for?"></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary btn-block btn-lg">
-                        Add Transaction
+                <!-- Submit Button -->
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn expense-btn" id="submitBtn">
+                        <span class="btn-icon">💸</span>
+                        <span id="submitBtnText">Add Expense</span>
                     </button>
-                </form>
+                </div>
+            </form>
+        </div>
+
+        <!-- Recent Transactions Mini List -->
+        <div class="recent-mini" id="recentMini">
+            <h3>🕐 Recently Added</h3>
+            <div id="recentList">
+                <p style="color: #475569; font-size: 13px; text-align: center; padding: 20px;">No recent transactions</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-card">
+            <span class="success-icon" id="successIcon">✅</span>
+            <h2 class="success-title" id="successTitle">Transaction Added!</h2>
+            <p class="success-amount" id="successAmount">₹0.00</p>
+            <p class="success-message" id="successMessage">Your expense has been recorded successfully.</p>
+            <div class="success-actions">
+                <button class="btn-add-another" onclick="addAnother()">➕ Add Another</button>
+                <a href="dashboard.html" class="btn-go-dashboard">📊 Go to Dashboard</a>
             </div>
         </div>
     </div>
 
     <script src="../js/api.js"></script>
-    <script src="../js/transactions.js"></script>
+    <script>
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        if (!requireAuth()) {}
+
+        // Set today's date
+        setDate('today');
+
+        // Load categories
+        let currentType = 'expense';
+        let selectedCategoryId = null;
+        loadCategories('expense');
+        loadRecentTransactions();
+
+        // ============================================
+        // TYPE TOGGLE
+        // ============================================
+        function selectType(type) {
+            currentType = type;
+            document.getElementById('type').value = type;
+
+            const expenseBtn = document.getElementById('expenseToggle');
+            const incomeBtn = document.getElementById('incomeToggle');
+            const currencySymbol = document.getElementById('currencySymbol');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitBtnText');
+
+            // Reset both buttons
+            expenseBtn.className = 'type-toggle-btn';
+            incomeBtn.className = 'type-toggle-btn';
+
+            if (type === 'expense') {
+                expenseBtn.className = 'type-toggle-btn active-expense';
+                currencySymbol.className = 'currency-symbol expense-color';
+                submitBtn.className = 'submit-btn expense-btn';
+                submitText.textContent = 'Add Expense';
+                submitBtn.querySelector('.btn-icon').textContent = '💸';
+            } else {
+                incomeBtn.className = 'type-toggle-btn active-income';
+                currencySymbol.className = 'currency-symbol income-color';
+                submitBtn.className = 'submit-btn income-btn';
+                submitText.textContent = 'Add Income';
+                submitBtn.querySelector('.btn-icon').textContent = '💵';
+            }
+
+            // Reset category selection
+            selectedCategoryId = null;
+            document.getElementById('category_id').value = '';
+            loadCategories(type);
+        }
+
+        // ============================================
+        // CATEGORY GRID
+        // ============================================
+        async function loadCategories(type) {
+            const grid = document.getElementById('categoryGrid');
+            grid.innerHTML = '<p style="color: #475569; text-align: center; grid-column: 1/-1;">Loading categories...</p>';
+
+            const result = await apiRequest(`/categories?type=${type}`);
+
+            if (result && result.success) {
+                grid.innerHTML = result.categories.map(cat => `
+                    <div class="category-chip" data-id="${cat.id}" onclick="selectCategory(${cat.id}, this)">
+                        <span class="category-chip-icon">${cat.icon}</span>
+                        <span class="category-chip-name">${cat.name}</span>
+                    </div>
+                `).join('');
+            } else {
+                grid.innerHTML = '<p style="color: #ef4444; text-align: center; grid-column: 1/-1;">Failed to load categories</p>';
+            }
+        }
+
+        function selectCategory(id, element) {
+            // Remove selection from all chips
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.classList.remove('selected', 'expense-selected', 'income-selected');
+            });
+
+            // Select this chip
+            element.classList.add('selected');
+            element.classList.add(currentType === 'expense' ? 'expense-selected' : 'income-selected');
+
+            selectedCategoryId = id;
+            document.getElementById('category_id').value = id;
+        }
+
+        // ============================================
+        // DATE HELPERS
+        // ============================================
+        function setDate(when) {
+            const dateInput = document.getElementById('transaction_date');
+            const today = new Date();
+
+            if (when === 'yesterday') {
+                today.setDate(today.getDate() - 1);
+            }
+
+            dateInput.value = today.toISOString().split('T')[0];
+        }
+
+        // ============================================
+        // AMOUNT DISPLAY
+        // ============================================
+        function formatAmountDisplay() {
+            const amount = document.getElementById('amount').value;
+            const hint = document.getElementById('amountHint');
+
+            if (amount && parseFloat(amount) > 0) {
+                hint.textContent = formatCurrency(parseFloat(amount));
+                hint.style.color = currentType === 'expense' ? '#f87171' : '#4ade80';
+                hint.style.fontSize = '14px';
+                hint.style.fontWeight = '600';
+            } else {
+                hint.textContent = 'Enter the transaction amount';
+                hint.style.color = '#475569';
+                hint.style.fontSize = '12px';
+                hint.style.fontWeight = '400';
+            }
+        }
+
+        // ============================================
+        // FORM SUBMIT
+        // ============================================
+        document.getElementById('transactionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const type = document.getElementById('type').value;
+            const amount = document.getElementById('amount').value;
+            const category_id = document.getElementById('category_id').value;
+            const description = document.getElementById('description').value;
+            const transaction_date = document.getElementById('transaction_date').value;
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Validation
+            if (!amount || parseFloat(amount) <= 0) {
+                showFormMessage('Please enter a valid amount.', 'error');
+                return;
+            }
+
+            if (!category_id) {
+                showFormMessage('Please select a category.', 'error');
+                return;
+            }
+
+            if (!transaction_date) {
+                showFormMessage('Please select a date.', 'error');
+                return;
+            }
+
+            // Disable button
+            submitBtn.disabled = true;
+            document.getElementById('submitBtnText').textContent = 'Adding...';
+
+            const result = await apiRequest('/transactions', 'POST', {
+                type,
+                amount: parseFloat(amount),
+                category_id: parseInt(category_id),
+                description,
+                transaction_date,
+            });
+
+            if (result && result.success) {
+                // Show success overlay
+                showSuccessOverlay(type, parseFloat(amount), description);
+
+                // Reset form
+                document.getElementById('transactionForm').reset();
+                setDate('today');
+                selectedCategoryId = null;
+                document.getElementById('category_id').value = '';
+                document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('selected', 'expense-selected', 'income-selected'));
+                formatAmountDisplay();
+
+                // Reload recent transactions
+                loadRecentTransactions();
+            } else {
+                showFormMessage(result ? result.message : 'Failed to add transaction', 'error');
+            }
+
+            submitBtn.disabled = false;
+            document.getElementById('submitBtnText').textContent = type === 'expense' ? 'Add Expense' : 'Add Income';
+        });
+
+        // ============================================
+        // SUCCESS OVERLAY
+        // ============================================
+        function showSuccessOverlay(type, amount, description) {
+            const overlay = document.getElementById('successOverlay');
+            document.getElementById('successIcon').textContent = type === 'expense' ? '💸' : '💵';
+            document.getElementById('successTitle').textContent = type === 'expense' ? 'Expense Recorded!' : 'Income Recorded!';
+            document.getElementById('successAmount').textContent = (type === 'expense' ? '-' : '+') + formatCurrency(amount);
+            document.getElementById('successAmount').className = 'success-amount ' + (type === 'expense' ? 'expense-color' : 'income-color');
+            document.getElementById('successMessage').textContent = description || (type === 'expense' ? 'Your expense has been recorded.' : 'Your income has been recorded.');
+            overlay.classList.add('show');
+        }
+
+        function addAnother() {
+            document.getElementById('successOverlay').classList.remove('show');
+            document.getElementById('amount').focus();
+        }
+
+        // Close overlay on background click
+        document.getElementById('successOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('show');
+            }
+        });
+
+        // ============================================
+        // FORM MESSAGE
+        // ============================================
+        function showFormMessage(msg, type) {
+            const el = document.getElementById('message');
+            el.textContent = msg;
+            el.className = 'form-message ' + type;
+            setTimeout(() => { el.className = 'form-message'; }, 4000);
+        }
+
+        // ============================================
+        // RECENT TRANSACTIONS
+        // ============================================
+        async function loadRecentTransactions() {
+            const result = await apiRequest('/transactions?limit=5&sort=date_desc');
+
+            if (result && result.success && result.transactions.length > 0) {
+                const container = document.getElementById('recentList');
+                container.innerHTML = result.transactions.map(t => `
+                    <div class="mini-transaction">
+                        <div class="mini-left">
+                            <span class="mini-icon">${t.category_icon || '💰'}</span>
+                            <div>
+                                <div class="mini-name">${t.description || t.category_name || 'Transaction'}</div>
+                                <div class="mini-date">${formatDate(t.transaction_date)}</div>
+                            </div>
+                        </div>
+                        <span class="mini-amount ${t.type}">${t.type === 'income' ? '+' : '-'}${formatCurrency(t.amount)}</span>
+                    </div>
+                `).join('');
+            }
+        }
+    </script>
 </body>
 </html>
