@@ -1,4 +1,3 @@
-<!-- frontend/pages/login.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,48 +5,745 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Expense Tracker</title>
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* ============================================
+           AUTH PAGE SPECIFIC STYLES
+           ============================================ */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .auth-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Side - Branding */
+        .auth-branding {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-branding::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+        }
+
+        .brand-logo {
+            font-size: 72px;
+            margin-bottom: 24px;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .brand-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .brand-subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .brand-features {
+            text-align: left;
+            max-width: 350px;
+        }
+
+        .brand-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .brand-feature-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Right Side - Form */
+        .auth-form-side {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .auth-card h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        .auth-card .subtitle {
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        /* Google Button */
+        .google-signin-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 13px 24px;
+            background: #ffffff;
+            color: #1f2937;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .google-signin-btn:hover {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .google-signin-btn:active {
+            transform: translateY(0);
+        }
+
+        .google-signin-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .google-loading {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #475569, transparent);
+        }
+
+        .divider span {
+            padding: 0 16px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #f8fafc;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .form-group input::placeholder {
+            color: #4b5563;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Auth Link */
+        .auth-link {
+            text-align: center;
+            margin-top: 24px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .auth-link a {
+            color: #818cf8;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .auth-link a:hover {
+            color: #a5b4fc;
+            text-decoration: underline;
+        }
+
+        /* Message */
+        .message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            display: block;
+        }
+
+        .message.success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+            display: block;
+        }
+
+        /* Back to home */
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+            z-index: 10;
+        }
+
+        .back-home:hover {
+            opacity: 1;
+        }
+
+        /* Password toggle */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 4px;
+        }
+
+        .password-toggle:hover {
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .auth-branding {
+                display: none;
+            }
+
+            .auth-wrapper {
+                justify-content: center;
+            }
+
+            .auth-form-side {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 28px 20px;
+            }
+
+            .auth-card h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="../index.html" class="nav-brand">
-            <span class="logo">💰</span>
-            <span class="brand-name">ExpenseTracker</span>
-        </a>
-        <div class="nav-links">
-            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+    <div class="auth-wrapper">
+        <!-- Left Side - Branding -->
+        <div class="auth-branding">
+            <a href="../index.html" class="back-home">← Back to Home</a>
+            <div class="brand-content">
+                <span class="brand-logo">💰</span>
+                <h1 class="brand-title">ExpenseTracker</h1>
+                <p class="brand-subtitle">Take control of your finances. Track every penny, plan your budget, achieve your goals.</p>
+                <div class="brand-features">
+                    <div class="brand-feature">
+                        <div class="brand-feature-icon">📊</div>
+                        <span>Real-time dashboard analytics</span>
+                    </div>
+                    <div class="brand-feature">
+                        <div class="brand-feature-icon">🎯</div>
+                        <span>Smart budget management</span>
+                    </div>
+                    <div class="brand-feature">
+                        <div class="brand-feature-icon">📱</div>
+                        <span>Track income & expenses easily</span>
+                    </div>
+                    <div class="brand-feature">
+                        <div class="brand-feature-icon">🔒</div>
+                        <span>Secure & private data</span>
+                    </div>
+                </div>
+            </div>
         </div>
-    </nav>
 
-    <div class="auth-container">
-        <div class="auth-card">
-            <h2>Welcome Back! 👋</h2>
-            <p class="subtitle">Login to manage your finances</p>
-            
-            <div id="message" class="message"></div>
+        <!-- Right Side - Login Form -->
+        <div class="auth-form-side">
+            <div class="auth-card">
+                <h2>Welcome Back! 👋</h2>
+                <p class="subtitle">Sign in to continue managing your finances</p>
 
-            <form id="loginForm">
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" placeholder="john@example.com" required>
-                </div>
+                <div id="message" class="message"></div>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" placeholder="Enter your password" required>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
-                    Login
+                <!-- Google Sign-In Button -->
+                <button class="google-signin-btn" id="googleBtn" onclick="startGoogleSignIn()">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                    Sign in with Google
                 </button>
-            </form>
+                <p class="google-loading" id="googleLoading">🔄 Connecting to Google...</p>
 
-            <p class="auth-link">
-                Don't have an account? <a href="signup.html">Sign up here</a>
-            </p>
+                <div class="divider"><span>or sign in with email</span></div>
+
+                <!-- Email Login Form -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" onclick="togglePassword('password', this)">👁️</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="loginBtn">
+                        Sign In
+                    </button>
+                </form>
+
+                <p class="auth-link">
+                    Don't have an account? <a href="signup.html">Create one free →</a>
+                </p>
+            </div>
         </div>
     </div>
 
     <script src="../js/api.js"></script>
-    <script src="../js/auth.js"></script>
+    <script>
+        // ============================================
+        // REDIRECT IF ALREADY LOGGED IN
+        // ============================================
+        if (isLoggedIn()) {
+            window.location.href = '/pages/dashboard.html';
+        }
+
+        // ============================================
+        // PASSWORD TOGGLE
+        // ============================================
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🔒';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁️';
+            }
+        }
+
+        // ============================================
+        // GOOGLE SIGN-IN SETUP
+        // ============================================
+        let googleClientId = null;
+        let googleInitialized = false;
+
+        // Load Google Identity Services script
+        function loadGoogleScript() {
+            return new Promise((resolve, reject) => {
+                if (window.google && window.google.accounts) {
+                    resolve();
+                    return;
+                }
+
+                const script = document.createElement('script');
+                script.src = 'https://accounts.google.com/gsi/client';
+                script.async = true;
+                script.defer = true;
+                script.onload = () => {
+                    console.log('Google script loaded');
+                    resolve();
+                };
+                script.onerror = () => {
+                    console.log('Failed to load Google script');
+                    reject();
+                };
+                document.head.appendChild(script);
+            });
+        }
+
+        // Get Client ID from backend and initialize
+        async function setupGoogle() {
+            try {
+                // Get client ID from backend
+                const result = await apiRequest('/auth/google-client-id');
+
+                if (!result || !result.success || !result.clientId) {
+                    console.log('Google Sign-In not configured on server');
+                    hideGoogleButton();
+                    return;
+                }
+
+                googleClientId = result.clientId;
+                console.log('Got Google Client ID');
+
+                // Load Google script
+                await loadGoogleScript();
+
+                // Wait for google object to be available
+                let attempts = 0;
+                const waitForGoogle = setInterval(() => {
+                    attempts++;
+                    if (window.google && window.google.accounts && window.google.accounts.id) {
+                        clearInterval(waitForGoogle);
+                        initGoogle();
+                    } else if (attempts > 20) {
+                        clearInterval(waitForGoogle);
+                        console.log('Google took too long to load');
+                        hideGoogleButton();
+                    }
+                }, 300);
+
+            } catch (error) {
+                console.log('Google setup failed:', error);
+                hideGoogleButton();
+            }
+        }
+
+        function initGoogle() {
+            try {
+                google.accounts.id.initialize({
+                    client_id: googleClientId,
+                    callback: onGoogleResponse,
+                    auto_select: false,
+                    cancel_on_tap_outside: true,
+                });
+                googleInitialized = true;
+                console.log('Google initialized successfully');
+            } catch (error) {
+                console.log('Google init error:', error);
+                hideGoogleButton();
+            }
+        }
+
+        function hideGoogleButton() {
+            document.getElementById('googleBtn').style.display = 'none';
+            const divider = document.querySelector('.divider');
+            if (divider) divider.style.display = 'none';
+        }
+
+        // ============================================
+        // GOOGLE SIGN-IN CLICK HANDLER
+        // ============================================
+        function startGoogleSignIn() {
+            if (!googleInitialized) {
+                showMessage('message', 'Google is still loading. Please wait a moment and try again.', 'error');
+                return;
+            }
+
+            // Show the Google One Tap prompt
+            google.accounts.id.prompt((notification) => {
+                console.log('Google prompt notification:', notification.getMomentType());
+
+                if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+                    // One Tap not available, create a hidden div and render button
+                    console.log('One Tap not available, using popup method');
+                    useGooglePopup();
+                }
+            });
+        }
+
+        function useGooglePopup() {
+            // Create a temporary container
+            const tempDiv = document.createElement('div');
+            tempDiv.id = 'google-temp-btn';
+            tempDiv.style.position = 'fixed';
+            tempDiv.style.top = '50%';
+            tempDiv.style.left = '50%';
+            tempDiv.style.transform = 'translate(-50%, -50%)';
+            tempDiv.style.zIndex = '10000';
+            tempDiv.style.background = 'rgba(0,0,0,0.8)';
+            tempDiv.style.padding = '40px';
+            tempDiv.style.borderRadius = '16px';
+            tempDiv.style.textAlign = 'center';
+
+            // Add close button
+            const closeBtn = document.createElement('button');
+            closeBtn.textContent = '✕ Close';
+            closeBtn.style.cssText = 'background:#ef4444;color:white;border:none;padding:8px 20px;border-radius:8px;cursor:pointer;margin-bottom:20px;font-size:14px;display:block;margin:0 auto 20px;';
+            closeBtn.onclick = () => tempDiv.remove();
+            tempDiv.appendChild(closeBtn);
+
+            // Add label
+            const label = document.createElement('p');
+            label.textContent = 'Click below to sign in with Google:';
+            label.style.cssText = 'color:white;margin-bottom:16px;font-size:15px;';
+            tempDiv.appendChild(label);
+
+            // Google button container
+            const btnContainer = document.createElement('div');
+            btnContainer.id = 'google-rendered-btn';
+            tempDiv.appendChild(btnContainer);
+
+            document.body.appendChild(tempDiv);
+
+            // Render Google's official button
+            google.accounts.id.renderButton(btnContainer, {
+                theme: 'outline',
+                size: 'large',
+                type: 'standard',
+                shape: 'rectangular',
+                text: 'signin_with',
+                logo_alignment: 'center',
+                width: 300,
+            });
+        }
+
+        // ============================================
+        // HANDLE GOOGLE RESPONSE
+        // ============================================
+        async function onGoogleResponse(response) {
+            console.log('Google response received');
+
+            // Remove popup if exists
+            const tempDiv = document.getElementById('google-temp-btn');
+            if (tempDiv) tempDiv.remove();
+
+            // Show loading
+            const loading = document.getElementById('googleLoading');
+            const btn = document.getElementById('googleBtn');
+            loading.style.display = 'block';
+            btn.style.opacity = '0.5';
+            btn.style.pointerEvents = 'none';
+
+            try {
+                const result = await apiRequest('/auth/google', 'POST', {
+                    credential: response.credential
+                });
+
+                if (result && result.success) {
+                    localStorage.setItem('token', result.token);
+                    localStorage.setItem('user', JSON.stringify(result.user));
+
+                    showMessage('message', '✅ ' + result.message + ' Redirecting...', 'success');
+
+                    setTimeout(() => {
+                        window.location.href = '/pages/dashboard.html';
+                    }, 1000);
+                } else {
+                    showMessage('message', result ? result.message : 'Google sign-in failed', 'error');
+                    resetGoogleButton();
+                }
+            } catch (error) {
+                showMessage('message', 'Google sign-in failed. Please try again.', 'error');
+                resetGoogleButton();
+            }
+        }
+
+        function resetGoogleButton() {
+            const loading = document.getElementById('googleLoading');
+            const btn = document.getElementById('googleBtn');
+            loading.style.display = 'none';
+            btn.style.opacity = '1';
+            btn.style.pointerEvents = 'auto';
+        }
+
+        // ============================================
+        // REGULAR EMAIL LOGIN
+        // ============================================
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('loginBtn');
+
+            if (!email || !password) {
+                showMessage('message', 'Please fill in all fields.', 'error');
+                return;
+            }
+
+            btn.textContent = 'Signing in...';
+            btn.disabled = true;
+
+            const result = await apiRequest('/auth/login', 'POST', { email, password });
+
+            if (result && result.success) {
+                localStorage.setItem('token', result.token);
+                localStorage.setItem('user', JSON.stringify(result.user));
+
+                showMessage('message', '✅ Login successful! Redirecting...', 'success');
+
+                setTimeout(() => {
+                    window.location.href = '/pages/dashboard.html';
+                }, 1000);
+            } else {
+                showMessage('message', result ? result.message : 'Login failed', 'error');
+                btn.textContent = 'Sign In';
+                btn.disabled = false;
+            }
+        });
+
+        // ============================================
+        // INITIALIZE EVERYTHING
+        // ============================================
+        setupGoogle();
+    </script>
 </body>
 </html>
